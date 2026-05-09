@@ -52,7 +52,6 @@
             margin: 0 auto;
         }
 
-        /* Header */
         header {
             text-align: center;
             padding: 24px 0 20px;
@@ -92,7 +91,6 @@
             border-color: var(--text);
         }
 
-        /* Cards */
         .card {
             background: var(--card);
             border-radius: 12px;
@@ -109,7 +107,6 @@
             color: var(--text);
         }
 
-        /* Live Counter */
         .live-counter {
             background: var(--card);
             border: 1px solid var(--border);
@@ -152,7 +149,6 @@
         .progress-fill.warn { background: var(--warning); }
         .progress-fill.danger { background: var(--danger); }
 
-        /* Appliance Rows */
         .appliance-list {
             display: flex;
             flex-direction: column;
@@ -202,6 +198,19 @@
         .appliance-row .remove-btn:hover {
             color: var(--danger);
             background: rgba(239,68,68,0.08);
+        }
+
+        /* Duty cycle note */
+        .duty-note {
+            grid-column: 1 / -1;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 6px 0 2px 0;
+            line-height: 1.4;
+        }
+        .duty-note strong {
+            color: var(--accent);
+            font-weight: 600;
         }
 
         /* AC Temp Slider */
@@ -256,7 +265,6 @@
             text-align: right;
         }
 
-        /* Presets */
         .preset-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -286,7 +294,6 @@
             border-color: var(--accent);
         }
 
-        /* Variant Popup */
         .variant-popup {
             background: var(--card);
             border: 1px solid var(--border);
@@ -337,7 +344,6 @@
             margin-top: 2px;
         }
 
-        /* Options */
         .options-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -366,7 +372,6 @@
             border-color: var(--accent);
         }
 
-        /* Calculate Button */
         .calc-btn {
             width: 100%;
             padding: 14px;
@@ -383,7 +388,6 @@
         }
         .calc-btn:hover { opacity: 0.9; }
 
-        /* Results */
         .results { display: none; }
         .results.active { display: block; }
 
@@ -411,7 +415,6 @@
             opacity: 0.7;
         }
 
-        /* Tables */
         .data-table {
             width: 100%;
             border-collapse: collapse;
@@ -447,7 +450,6 @@
             color: var(--text-muted);
         }
 
-        /* Alert */
         .alert {
             border-radius: 10px;
             padding: 14px;
@@ -476,7 +478,6 @@
             font-weight: 700;
         }
 
-        /* Tips */
         .tips-card {
             background: rgba(34,197,94,0.06);
             border: 1px solid rgba(34,197,94,0.15);
@@ -508,7 +509,21 @@
             font-weight: 700;
         }
 
-        /* QR Code Section */
+        .accuracy-card {
+            background: rgba(99,102,241,0.05);
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .accuracy-card strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
         .qr-section {
             text-align: center;
             padding: 8px 0;
@@ -591,12 +606,6 @@
             padding: 4px 8px;
         }
         .text-btn:hover { color: var(--danger); }
-
-        .section-divider {
-            height: 1px;
-            background: var(--border);
-            margin: 16px 0;
-        }
 
         @media (max-width: 480px) {
             .appliance-row {
@@ -714,7 +723,11 @@
                 <ul id="tipsList"></ul>
             </div>
 
-            <!-- QR Code Section -->
+            <div class="accuracy-card" id="accuracyCard">
+                <strong id="acc-title">About Accuracy</strong>
+                <span id="acc-text">This calculator uses rated wattage × actual runtime. For fridges and ACs, enter compressor runtime (not plugged-in time). Real bills may vary ±10-15% due to voltage fluctuations, appliance age, and thermostat settings.</span>
+            </div>
+
             <div class="card">
                 <div class="card-title" id="qr-title">Share This Calculator</div>
                 <div class="qr-section">
@@ -773,6 +786,12 @@
                 tipsTitle: "Tips to Save Money",
                 acTempLabel: "AC Temperature",
                 acWattLabel: (base, actual) => `Adjusted: ${actual}W (base ${base}W)`,
+                accTitle: "About Accuracy",
+                accText: "This calculator uses rated wattage × actual runtime. For fridges and ACs, enter compressor runtime (not plugged-in time). Real bills may vary ±10-15% due to voltage fluctuations, appliance age, and thermostat settings.",
+                fridgeNote: "Tip: Fridge compressor runs ~6-10 hrs/day. Enter actual compressor runtime, not 24h.",
+                acNote: "Tip: Enter hours the AC compressor actually runs. At higher temps, compressor runs less.",
+                geyserNote: "Tip: Most families use geysers 20-40 min/day. Enter actual heating time.",
+                washerNote: "Tip: Enter wash cycle duration. A typical load is 45-60 min, 3-4 times/week.",
                 qrTitle: "Share This Calculator",
                 qrDesc: "Scan this QR code to open the calculator on your phone, or share the link with others.",
                 qrGenerate: "Generate QR",
@@ -838,6 +857,12 @@
                 tipsTitle: "പണം ലാഭിക്കാൻ ഉപദേശങ്ങൾ",
                 acTempLabel: "എസി താപനില",
                 acWattLabel: (base, actual) => `ക്രമീകരിച്ചത്: ${actual}W (അടിസ്ഥാനം ${base}W)`,
+                accTitle: "കൃത്യതയെക്കുറിച്ച്",
+                accText: "ഈ കാൽക്കുലേറ്റർ റേറ്റഡ് വാട്ട്സ് × യഥാർത്ഥ റൺടൈം ഉപയോഗിക്കുന്നു. ഫ്രിഡ്ജുകൾക്കും എസികൾക്കും, കംപ്രസർ റൺടൈം നൽകുക (24 മണിക്കൂർ അല്ല). യഥാർത്ഥ ബില്ലുകൾ ±10-15% വ്യത്യാസപ്പെട്ടേക്കാം.",
+                fridgeNote: "സൂചന: ഫ്രിഡ്ജ് കംപ്രസർ ദിവസം ~6-10 മണിക്കൂർ മാത്രം ഓടുന്നു. 24-ൽ നിന്ന് യഥാർത്ഥ സമയം നൽകുക.",
+                acNote: "സൂചന: എസി കംപ്രസർ യഥാർത്ഥത്തിൽ ഓടുന്ന സമയം നൽകുക. ഉയർന്ന താപനിലിൽ കംപ്രസർ കുറച്ച് ഓടും.",
+                geyserNote: "സൂചന: ഭൂരിഭാഗം കുടുംബങ്ങളും ഗീസർ ദിവസം 20-40 മിനിറ്റ് മാത്രം ഉപയോഗിക്കുന്നു.",
+                washerNote: "സൂചന: വാഷ് സൈക്കിൾ സമയം നൽകുക. ഒരു ലോഡിന് 45-60 മിനിറ്റ്, ആഴ്ചയിൽ 3-4 തവണ.",
                 qrTitle: "ഈ കാൽക്കുലേറ്റർ പങ്കിടുക",
                 qrDesc: "ഫോണിൽ തുറക്കാൻ ഈ QR കോഡ് സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ ലിങ്ക് മറ്റുള്ളവരുമായി പങ്കിടുക.",
                 qrGenerate: "QR ഉണ്ടാക്കുക",
@@ -918,6 +943,7 @@
             ]
         };
 
+        // REALISTIC DEFAULTS: hours represent actual compressor/heating/runtime, not plugged-in time
         const SIMPLE_PRESETS = [
             { key: 'Iron', watts: 1000, hours: 0.5 },
             { key: 'Mixer', watts: 500, hours: 0.25 },
@@ -925,6 +951,17 @@
         ];
 
         const VARIANT_KEYS = ['AC', 'Fridge', 'TV', 'Ceiling Fan', 'Water Heater', 'Washing Machine', 'LED Bulb'];
+
+        // Realistic default hours for variants (actual runtime, not plugged-in)
+        const DEFAULT_HOURS = {
+            'AC': 6,           // AC on for 8h but compressor runs ~6h
+            'Fridge': 8,       // Compressor cycles ~8h/day in Kerala heat
+            'TV': 5,
+            'Ceiling Fan': 8,
+            'Water Heater': 0.5,  // 30 min actual heating
+            'Washing Machine': 1, // per use; user should adjust for weekly avg
+            'LED Bulb': 6
+        };
 
         const TARIFF = {
             telescopic: [
@@ -1007,6 +1044,8 @@
             document.getElementById('qr-generate').textContent = t('qrGenerate');
             document.getElementById('qr-copy').textContent = t('qrCopy');
             document.getElementById('qrInput').placeholder = t('qrPlaceholder');
+            document.getElementById('acc-title').textContent = t('accTitle');
+            document.getElementById('acc-text').textContent = t('accText');
             renderPresets();
             if (activeVariant) showVariantSelector(activeVariant);
             updateLiveCounter();
@@ -1051,7 +1090,8 @@
                 opt.className = 'variant-opt';
                 opt.innerHTML = `${v.name}<span class="v-watt">${v.watts}W</span>`;
                 opt.onclick = () => {
-                    addAppliance(`${t('presets')[key]} (${v.name})`, v.watts, '', 1, key === 'AC' ? v.watts : null);
+                    const defaultHrs = DEFAULT_HOURS[key] !== undefined ? DEFAULT_HOURS[key] : '';
+                    addAppliance(`${t('presets')[key]} (${v.name})`, v.watts, defaultHrs, 1, key === 'AC' ? v.watts : null, key);
                     closeVariant();
                 };
                 grid.appendChild(opt);
@@ -1064,12 +1104,13 @@
             activeVariant = null;
         }
 
-        function addAppliance(name = '', watts = '', hours = '', qty = 1, acBaseWatts = null) {
+        function addAppliance(name = '', watts = '', hours = '', qty = 1, acBaseWatts = null, applianceType = null) {
             applianceCount++;
             const div = document.createElement('div');
             div.className = 'appliance-row';
             div.id = `app-${applianceCount}`;
             div.dataset.acBase = acBaseWatts || '';
+            div.dataset.type = applianceType || '';
             const p = i18n[currentLang].placeholders;
 
             let acConfigHtml = '';
@@ -1092,6 +1133,18 @@
                 `;
             }
 
+            // Duty cycle note for specific appliances
+            let dutyNoteHtml = '';
+            if (applianceType === 'Fridge') {
+                dutyNoteHtml = `<div class="duty-note">${t('fridgeNote')}</div>`;
+            } else if (applianceType === 'AC') {
+                dutyNoteHtml = `<div class="duty-note">${t('acNote')}</div>`;
+            } else if (applianceType === 'Water Heater') {
+                dutyNoteHtml = `<div class="duty-note">${t('geyserNote')}</div>`;
+            } else if (applianceType === 'Washing Machine') {
+                dutyNoteHtml = `<div class="duty-note">${t('washerNote')}</div>`;
+            }
+
             div.innerHTML = `
                 <input type="text" placeholder="${p.name}" value="${name}" id="name-${applianceCount}" oninput="updateLiveCounter()">
                 <input type="number" placeholder="${p.watts}" value="${watts}" id="watts-${applianceCount}" min="1" oninput="updateLiveCounter()">
@@ -1099,6 +1152,7 @@
                 <input type="number" placeholder="${p.qty}" value="${qty}" id="qty-${applianceCount}" min="1" oninput="updateLiveCounter()">
                 <button class="remove-btn" onclick="removeAppliance(${applianceCount})">×</button>
                 ${acConfigHtml}
+                ${dutyNoteHtml}
             `;
             document.getElementById('appliances').appendChild(div);
             updateLiveCounter();
@@ -1315,23 +1369,17 @@
                 tipsCard.style.display = 'none';
             }
 
-            // Auto-detect URL for QR
             initQR();
-
             document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // ===================== QR CODE =====================
         function initQR() {
             const currentUrl = window.location.href;
             const qrInput = document.getElementById('qrInput');
-
-            // If running from a real web host (not file://)
-            if (currentUrl.startsWith('http') && !currentUrl.includes('localhost')) {
+            if (currentUrl.startsWith('http') && !currentUrl.includes('localhost') && !currentUrl.startsWith('file:')) {
                 qrInput.value = currentUrl;
                 updateQR();
             } else {
-                // Local file - show warning and let user enter URL
                 qrInput.value = '';
                 document.getElementById('qrUrl').textContent = t('qrLocalWarning');
             }
@@ -1341,14 +1389,11 @@
             const url = document.getElementById('qrInput').value.trim();
             const img = document.getElementById('qrImage');
             const urlDisplay = document.getElementById('qrUrl');
-
             if (!url || !url.startsWith('http')) {
                 img.style.display = 'none';
                 urlDisplay.textContent = '';
                 return;
             }
-
-            // Use qrserver API (free, no key needed)
             const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(url);
             img.src = qrUrl;
             img.style.display = 'block';
@@ -1361,14 +1406,12 @@
                 alert(currentLang === 'ml' ? 'ദയവായി ആദ്യം ഒരു URL നൽകുക' : 'Please enter a URL first');
                 return;
             }
-
             navigator.clipboard.writeText(url).then(() => {
                 const feedback = document.getElementById('copyFeedback');
                 feedback.textContent = t('qrCopied');
                 feedback.classList.add('show');
                 setTimeout(() => feedback.classList.remove('show'), 2000);
             }).catch(() => {
-                // Fallback
                 const textarea = document.createElement('textarea');
                 textarea.value = url;
                 document.body.appendChild(textarea);
